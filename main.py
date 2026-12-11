@@ -1,9 +1,9 @@
-def show_options() -> None:
+def showOptions() -> None:
     print("Options:\n1 - Insert line\n2 - Save lines\n0 - Exit")
     return None
 
 
-def ask_choice() -> int:
+def askChoice() -> int:
     try:
         choice = int(input("Your choice: "))
     except ValueError:
@@ -11,7 +11,7 @@ def ask_choice() -> int:
     return choice
 
 
-def save_lines(lines: list[str]):
+def saveLines(lines: list[str]) -> None:
     filename = input("Insert filename: ")
     try:
         with open(filename, "w", encoding="UTF-8") as filehandle:
@@ -22,25 +22,23 @@ def save_lines(lines: list[str]):
     return None
 
 
-def insert_line(lines: list[str]) -> None:
+def insertLine(lines: list[str]) -> None:
     line = input("Insert text: ")
-    lines.append(line + "\n")
+    lines.append(line)
     return None
-  
 
 
-def main():
+def main() -> None:
     print("Program starting.")
     lines: list[str] = []
     try:
         while True:
-            show_options()
-            choice = ask_choice()
+            showOptions()
+            choice = askChoice()
             if choice == 1:
-                insert_line(lines)
-                print()
+                insertLine(lines)
             elif choice == 2:
-                save_lines(lines)
+                saveLines(lines)
                 break
             elif choice == 0:
                 break
@@ -48,16 +46,16 @@ def main():
                 print("Unknown option!")
             print()
     except KeyboardInterrupt:
-        while True: 
-            if len(lines) == 0:
-                print("Closing suddenly.")
-            else:
-                print("Keyboard interrupt and unsaved progress!")
-                y_n = input("Save before quit (y/n)?: ")
-                if y_n.lower() == "y":
-                    save_lines(lines)
+        if len(lines) == 0:
+            print("Closing suddenly.")
+        else:
+            print("Keyboard interrupt and unsaved progress!")
+            y_n = input("Save before quit (y/n)?: ")
+            if y_n.lower() == "y":
+                saveLines(lines)
     print("Program ending.")
     return None
+
 
 if __name__ == "__main__":
     main()
