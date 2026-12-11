@@ -2,12 +2,14 @@ def show_options() -> None:
     print("Options:\n1 - Insert line\n2 - Save lines\n0 - Exit")
     return None
 
+
 def ask_choice() -> int:
     try:
         choice = int(input("Your choice: "))
     except ValueError:
         return -1
     return choice
+
 
 def save_lines(lines: list[str]):
     filename = input("Insert filename: ")
@@ -19,11 +21,14 @@ def save_lines(lines: list[str]):
         print("Couldn't write file '{}'".format(filename))
     return None
 
+
 def insert_line(lines: list[str]) -> None:
     line = input("Insert text: ")
     lines.append(line + "\n")
     return None
   
+
+
 def main():
     print("Program starting.")
     lines: list[str] = []
