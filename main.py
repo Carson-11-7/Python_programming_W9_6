@@ -15,7 +15,7 @@ def saveLines(lines: list[str]) -> None:
     filename = input("Insert filename: ")
     try:
         with open(filename, "w", encoding="UTF-8") as filehandle:
-            filehandle.writelines(line + "\n" for line in lines)
+            filehandle.writelines(lines)
     except OSError:
         print("Couldn't write file '{}'".format(filename))
     return None
@@ -23,7 +23,7 @@ def saveLines(lines: list[str]) -> None:
 
 def insertLine(lines: list[str]) -> None:
     line = input("Insert text: ")
-    lines.append(line)
+    lines.append(line + "\n")
     return None
 
 
