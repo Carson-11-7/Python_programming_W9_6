@@ -31,10 +31,12 @@ def insertLine(lines: list[str]) -> None:
 def main() -> None:
     print("Program starting.")
     lines: list[str] = []
+
     try:
         while True:
             showOptions()
             choice = askChoice()
+
             if choice == 1:
                 insertLine(lines)
             elif choice == 2:
@@ -44,15 +46,19 @@ def main() -> None:
                 break
             else:
                 print("Unknown option!")
+
             print()
+
     except KeyboardInterrupt:
         if len(lines) == 0:
             print("Closing suddenly.")
         else:
             print("Keyboard interrupt and unsaved progress!")
-            y_n = input("Save before quit (y/n)?: ")
+            y_n = input("Save before quit(y/n)?: ")
+
             if y_n.lower() == "y":
                 saveLines(lines)
+
     print("Program ending.")
     return None
 
